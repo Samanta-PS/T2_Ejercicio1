@@ -1,0 +1,33 @@
+import random
+
+def min_max(arr, i, min, max):
+    if i == len(arr):
+        return min, max
+    
+    num = arr[i]
+    if num % 3 == 0:
+        if num < min:
+            min = num
+        if num > max:
+            max = num
+            
+    return min_max(arr, i + 1, min, max)
+
+n = int(input("Tamaño del arreglo: "))
+arr = []
+
+for _ in range(n):
+    arr.append(random.randint(10, 9999))
+
+print("Arreglo:", arr)
+
+
+min, max = min_max(arr, 0, 9999, 0)
+
+if max == 0:
+    print("No hay multiplos de 3")
+else:
+    promedio = (min + max) / 2
+    print("Mínimo:", min)
+    print("Máximo:", max)
+    print("Promedio:", promedio)
